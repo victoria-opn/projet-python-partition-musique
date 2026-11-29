@@ -1,0 +1,8 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("jobs/nouveau/", views.nouveau_job, name="nouveau_job"),
+    path("jobs/<uuid:job_id>/", views.detail_job, name="detail_job"),
+]
