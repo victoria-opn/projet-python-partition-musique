@@ -4,7 +4,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import JobForm
 from .models import Job, Statut
-from .traitement import lancer_traitement
+from .tasks import traiter_job
+
 
 @login_required
 def telecharger_pdf(request, job_id):
@@ -16,8 +17,8 @@ def telecharger_pdf(request, job_id):
         as_attachment=True,
         filename=f"partition_{job.tonalite}.pdf",
     )
-    
-    
+
+
 @login_required
 def nouveau_job(request):
     if request.method == "POST":
@@ -26,7 +27,7 @@ def nouveau_job(request):
             job = form.save(commit=False)
             job.utilisateur = request.user
             job.save()
-            lancer_traitement(job)
+            traiter_job.delay(str(job.id))
             return redirect("detail_job", job_id=job.id)
     else:
         form = JobForm()
