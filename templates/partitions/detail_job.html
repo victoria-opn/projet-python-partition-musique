@@ -6,14 +6,7 @@
 <h1>Ma partition</h1>
 
 <p>Tonalité : {{ job.get_tonalite_display }}</p>
-<p>Statut : {{ job.get_statut_display }}</p>
 <p>Créée le : {{ job.date_creation }}</p>
 
-{% if job.statut == "termine" %}
-    <a href="{% url 'telecharger_pdf' job.id %}">Télécharger la partition</a>
-{% endif %}
-
-{% if job.statut == "erreur" %}
-    <p>Échec : {{ job.message_erreur }}</p>
-{% endif %}
+{% include "partitions/_statut.html" %}
 {% endblock %}

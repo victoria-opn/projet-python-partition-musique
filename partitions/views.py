@@ -8,6 +8,12 @@ from .tasks import traiter_job
 
 
 @login_required
+def statut_job(request, job_id):
+    job = get_object_or_404(Job, pk=job_id, utilisateur=request.user)
+    return render(request, "partitions/_statut.html", {"job": job})
+
+
+@login_required
 def telecharger_pdf(request, job_id):
     job = get_object_or_404(
         Job, pk=job_id, utilisateur=request.user, statut=Statut.TERMINE
