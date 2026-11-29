@@ -1,11 +1,23 @@
 from django.contrib.auth.decorators import login_required
+from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import JobForm
-from .models import Job
+from .models import Job, Statut
 from .traitement import lancer_traitement
 
-
+@login_required
+def telecharger_pdf(request, job_id):
+    job = get_object_or_404(
+        Job, pk=job_id, utilisateur=request.user, statut=Statut.TERMINE
+    )
+    return FileResponse(
+        job.pdf.open("rb"),
+        as_attachment=True,
+        filename=f"partition_{job.tonalite}.pdf",
+    )
+    
+    
 @login_required
 def nouveau_job(request):
     if request.method == "POST":
