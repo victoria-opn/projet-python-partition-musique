@@ -1,0 +1,15 @@
+{% if job.statut == "attente" or job.statut == "en_cours" %}
+<div hx-get="{% url 'statut_job' job.id %}" hx-trigger="every 3s" hx-swap="outerHTML">
+{% else %}
+<div>
+{% endif %}
+    <p>Statut : {{ job.get_statut_display }}</p>
+
+    {% if job.statut == "termine" %}
+        <a href="{% url 'telecharger_pdf' job.id %}">Télécharger la partition</a>
+    {% endif %}
+
+    {% if job.statut == "erreur" %}
+        <p>Échec : {{ job.message_erreur }}</p>
+    {% endif %}
+</div>

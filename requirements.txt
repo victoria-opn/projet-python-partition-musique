@@ -6,3 +6,6 @@ sqlparse==0.6.0
 tzdata==2026.4
 numpy==2.5.3
 scipy==1.18.1
+celery==5.7.0
+channels_redis==4.3.0
+redis==8.1.0
