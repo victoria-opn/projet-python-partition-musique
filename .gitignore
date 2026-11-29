@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 db.sqlite3
 media/
+au_clair_de_la_lune.ly
+au_clair_de_la_lune.pdf
