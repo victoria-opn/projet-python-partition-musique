@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Nouvelle partition{% endblock %}
+
+{% block content %}
+<h1>Nouvelle partition</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Générer la partition</button>
+</form>
+{% endblock %}

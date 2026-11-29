@@ -22,4 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("health/", views.health, name="health"),
     path("", include("comptes.urls")),
+    path("", include("partitions.urls")),
 ]

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Ma partition{% endblock %}
+
+{% block content %}
+<h1>Ma partition</h1>
+
+<p>Tonalité : {{ job.get_tonalite_display }}</p>
+<p>Statut : {{ job.get_statut_display }}</p>
+<p>Créée le : {{ job.date_creation }}</p>
+{% endblock %}
