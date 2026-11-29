@@ -4,3 +4,5 @@ gunicorn==23.0.0
 psycopg[binary]==3.2.9
 sqlparse==0.6.0
 tzdata==2026.4
+numpy==2.5.3
+scipy==1.18.1
