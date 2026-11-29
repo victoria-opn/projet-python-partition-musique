@@ -1,4 +1,6 @@
 services:
+  redis:
+    image: redis:7-alpine
   db:
     image: postgres:17
     environment:
@@ -28,12 +30,15 @@ services:
       DB_PASSWORD: "${POSTGRES_PASSWORD}"
       STATIC_ROOT: /static
       MEDIA_ROOT: /media
+      CELERY_BROKER_URL: redis://redis:6379/0
     volumes:
       - static:/static
       - media:/media
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_started
     healthcheck:
       test:
         - CMD
@@ -57,6 +62,27 @@ services:
     depends_on:
       web:
         condition: service_healthy
+  worker:
+    image: ghcr.io/m62k74dpqj-ctrl/projet-python-partition-musique:latest
+    build:
+      context: .
+    command: celery -A partitionmusic worker -l info
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY}"
+      DB_HOST: db
+      DB_NAME: app
+      DB_USER: app
+      DB_PASSWORD: "${POSTGRES_PASSWORD}"
+      MEDIA_ROOT: /media
+      CELERY_BROKER_URL: redis://redis:6379/0
+    volumes:
+      - media:/media
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
 
 volumes:
   pgdata:
