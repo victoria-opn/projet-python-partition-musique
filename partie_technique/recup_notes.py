@@ -69,14 +69,13 @@ def filtrer_amplitudes_globales(matrice_freqs):
     return matrice_filtrée
 
 
-
 def trouver_note(frequence):
     #cherche freq la plus proche, renvoie nom et octave lilypond (4, "a")
     if frequence < 20 or frequence > 20000:
         return (-1, "rien")
 
     octave = 0
-    while octave < len(frequences_notes) - 1 and frequences_notes[octave][0] < frequence:
+    while octave <= len(frequences_notes) - 1 and frequences_notes[octave][0] < frequence:
         octave += 1
     octave -= 1
 
@@ -95,7 +94,6 @@ def trouver_note(frequence):
         return (octave, notes_lilypond[11])
     else:
         return (octave + 1, notes_lilypond[0]) if note_suivante else (octave, notes_lilypond[11])
-
 def convertir_frequences_en_notes_avec_amplitude(matrice_freqs):
     """
     Transforme une matrice de (frequence, amplitude) en ((octave, note), amplitude)
