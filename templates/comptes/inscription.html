@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription — Partition Musique{% endblock %}
+
+{% block content %}
+  <section class="card narrow">
+    <h1>Inscription</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Créer mon compte</button>
+    </form>
+    <p>Déjà un compte ? <a href="{% url 'connexion' %}">Se connecter</a></p>
+  </section>
+{% endblock %}

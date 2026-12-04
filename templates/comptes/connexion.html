@@ -3,6 +3,7 @@
 {% block title %}Connexion — Partition Musique{% endblock %}
 
 {% block content %}
+  <p>Pas encore de compte ? <a href="{% url 'inscription' %}">Créer un compte</a></p>
   <section class="card narrow">
     <h1>Connexion</h1>
     {% if form.errors %}
