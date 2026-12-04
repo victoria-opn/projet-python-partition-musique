@@ -7,23 +7,20 @@
     <p class="eyebrow">Projet Partition de musique</p>
     <h1>Bienvenue !</h1>
     <p>
-      À terme, vous pourrez transformer vos fichiers audio en partitions
-      et les télécharger. En attendant, vous pouvez découvrir la page de
-      résultat de démonstration en déposant un fichier.
+      Transformez un enregistrement audio en partition. Déposez un fichier
+      WAV, choisissez la tonalité dans laquelle vous voulez la partition,
+      et récupérez le résultat en PDF.
     </p>
   </section>
 
   <section class="card">
-    <h2>Essayez le dépôt audio</h2>
-    <p>Choisissez un fichier audio pour afficher le résultat de démonstration.</p>
-    <form method="post" action="{% url 'resultat' %}" enctype="multipart/form-data">
+    <h2>Créer une partition</h2>
+    <p>Choisissez un fichier WAV et une tonalité, puis lancez la génération.</p>
+    <form method="post" action="{% url 'nouveau_job' %}" enctype="multipart/form-data">
       {% csrf_token %}
       {{ form.non_field_errors }}
-      <label for="{{ form.audio.id_for_label }}">{{ form.audio.label }}</label>
-      {{ form.audio }}
-      {% if form.audio.help_text %}<small>{{ form.audio.help_text }}</small>{% endif %}
-      {{ form.audio.errors }}
-      <button type="submit">Déposer le fichier</button>
+      {{ form.as_p }}
+      <button type="submit">Générer la partition</button>
     </form>
   </section>
 {% endblock %}
