@@ -2,14 +2,14 @@ from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
-
+from partitions.forms import JobForm
 from .forms import AudioUploadForm
 from .models import DepotAudio
 
 
 @login_required
 def accueil(request):
-    return render(request, "comptes/accueil.html", {"form": AudioUploadForm()})
+    return render(request, "comptes/accueil.html", {"form":JobForm()})
 
 
 @login_required
@@ -34,8 +34,8 @@ def resultat(request):
 
 @login_required
 def historique(request):
-    depots = DepotAudio.objects.filter(utilisateur=request.user)
-    return render(request, "comptes/historique.html", {"depots": depots})
+    jobs = request.user.jobs.all()
+    return render(request, "comptes/historique.html", {"jobs": jobs})
 
 
 @login_required
