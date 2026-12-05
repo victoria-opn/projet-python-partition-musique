@@ -15,8 +15,6 @@ Le backend m’envoie le chemin du fichier et doit simplement appeler ma fonctio
 
 Je dois renvoyer le chemin du PDF à Elyes (backend).
 
-## 24/09
-
 ### Objectifs
 
 - Revoir l’architecture.
@@ -53,6 +51,20 @@ Maj les modif sur le git
 Partition pas conforme
 Armure ok
 On retrouve à peu près la mélodie mais rythmes et mesure pas correctes
+
+### Axel CLEMENT : 
+
+#### Début de la conteneurisation
+
+Le but de la branche feature/conteneurisation était surtout de poser une base et de comprendre comment Docker fonctionne avant de l'utiliser vraiment sur le projet. Ce jour-là, on a regardé à quoi sert chaque fichier utilisé par Docker et comment ils s'articulent entre eux. On a ajouté le Dockerfile, le docker-compose.yml, le entrypoint.sh, le .dockerignore et le Caddyfile, mais ce sont des modèles volontairement incomplets : ils servent de point de départ et seront complétés au fur et à mesure qu'on ajoute des services au projet.
+
+Il reste plusieurs choses à faire. D'abord, utiliser une image plus légère (une version slim ou alpine de Python, voire un build en plusieurs étapes) pour que l'image ne soit pas trop lourde. Ensuite, publier l'image sur un registre comme GHCR pour que tout le monde puisse la récupérer et la lancer directement, sans avoir de problème de build selon sa machine. Enfin, côté sécurité, seul le reverse proxy Caddy doit être accessible depuis l'extérieur : le serveur Django et la base de données doivent rester sur le réseau interne de Docker.
+
+#### Mise à jour du cahier des charges
+
+Nous avons produit la version finale du cahier des charges avant l'échéance du dimanche 18 octobre 2026, en tenant compte de l'avancement du projet à ce moment-là.
+
+Les tâches ont été mieux réparties entre les membres de l'équipe, et on a recalé le planning sur les vraies dates de rendu du projet. On a aussi défini un MVP, c'est-à-dire la version minimale qui doit absolument fonctionner pour le rendu, puis plusieurs paliers supplémentaires qu'on ajoutera si on a le temps.
 
 ## 04/11
 
