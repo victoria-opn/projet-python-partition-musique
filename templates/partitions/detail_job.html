@@ -1,12 +1,21 @@
 {% extends "base.html" %}
 
-{% block title %}Ma partition{% endblock %}
+{% block title %}Ma partition — Partition Musique{% endblock %}
 
 {% block content %}
-<h1>Ma partition</h1>
+  <section class="card">
+    <h1>Ma partition</h1>
 
-<p>Tonalité : {{ job.get_tonalite_display }}</p>
-<p>Créée le : {{ job.date_creation }}</p>
+    <div class="job-infos">
+      <p><span>Tonalité</span> {{ job.get_tonalite_display }}</p>
+      <p><span>Créée le</span> {{ job.date_creation|date:"d/m/Y à H:i" }}</p>
+    </div>
 
-{% include "partitions/_statut.html" %}
+    {% include "partitions/_statut.html" %}
+
+    <p class="liens">
+      <a href="{% url 'historique' %}">← Mes partitions</a>
+      <a href="{% url 'accueil' %}">Nouvelle partition</a>
+    </p>
+  </section>
 {% endblock %}
