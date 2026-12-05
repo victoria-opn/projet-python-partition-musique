@@ -28,14 +28,17 @@ from parametres import (
     ref_rythme
 )
 
-
-def main_recup_notes(chemin_audio, tonalite):
+def main_recup_notes(chemin_audio, tonalite, signaler=None):
     
     freq_ech, donnees = lire_audio(chemin_audio)
     blocs = decouper_signal(donnees, freq_ech)
 
     print("Analyse des fréquences...")
-    freqs_detectees = [extraire_frequences(bloc, freq_ech) for bloc in blocs]
+    freqs_detectees = []
+    for i, bloc in enumerate(blocs):
+        freqs_detectees.append(extraire_frequences(bloc, freq_ech))
+        if signaler is not None:
+            signaler(i + 1, len(blocs))
     
     # matrice de couples (frequence, amplitude) avec l'amplitude qui vaut parfois 0 grace au filtre
     freqs_filtrees = filtrer_amplitudes_globales(freqs_detectees)
@@ -51,7 +54,6 @@ def main_recup_notes(chemin_audio, tonalite):
     print(f"\nTemps forts : \n{tf}")
     
     return main_reconstitution_partition(info_notes_brutes, tf, tonalite) #renvoie le chmin pdf
-
 
 def main_reconstitution_partition(info_notes_brutes, temps_forts, tonalite):
     

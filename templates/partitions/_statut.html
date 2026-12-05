@@ -5,6 +5,11 @@
 {% endif %}
     <p>Statut : {{ job.get_statut_display }}</p>
 
+    {% if job.statut == "en_cours" %}
+        <progress value="{{ job.progression }}" max="100"></progress>
+        <span>{{ job.progression }} %</span>
+    {% endif %}
+
     {% if job.statut == "termine" %}
         <a href="{% url 'telecharger_pdf' job.id %}">Télécharger la partition</a>
     {% endif %}
