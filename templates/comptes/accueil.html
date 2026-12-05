@@ -18,7 +18,6 @@
     <p>Choisissez un fichier WAV et une tonalité, puis lancez la génération.</p>
     <form method="post" action="{% url 'nouveau_job' %}" enctype="multipart/form-data">
       {% csrf_token %}
-      {{ form.non_field_errors }}
       {{ form.as_p }}
       <button type="submit">Générer la partition</button>
     </form>

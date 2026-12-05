@@ -1,0 +1,22 @@
+{% if job.statut == "attente" or job.statut == "en_cours" %}
+<div class="statut statut-{{ job.statut }}" hx-get="{% url 'statut_job' job.id %}" hx-trigger="every 3s" hx-swap="outerHTML">
+{% else %}
+<div class="statut statut-{{ job.statut }}">
+{% endif %}
+    <p class="badge">{{ job.get_statut_display }}</p>
+
+    {% if job.statut == "attente" or job.statut == "en_cours" %}
+        <p>Votre partition est en cours de préparation, cette page se met à jour toute seule.</p>
+    {% endif %}
+
+    {% if job.statut == "termine" %}
+        <a class="button-link" href="{% url 'telecharger_pdf' job.id %}">Télécharger la partition (PDF)</a>
+    {% endif %}
+
+    {% if job.statut == "erreur" %}
+        <div class="message-erreur">
+            <strong>La génération a échoué.</strong>
+            <p>{{ job.message_erreur }}</p>
+        </div>
+    {% endif %}
+</div>

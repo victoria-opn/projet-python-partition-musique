@@ -8,6 +8,7 @@ class JobForm(ModelForm):
     class Meta:
         model = Job
         fields = ["audio", "tonalite"]
+        labels = {"audio": "Fichier audio (WAV)", "tonalite": "Tonalité"}
 
     def clean_audio(self):
         audio = self.cleaned_data["audio"]
