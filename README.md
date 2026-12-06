@@ -23,7 +23,7 @@ Le premier lancement prend quelques minutes (téléchargement des images et inst
 
 Pour arrêter le projet : `docker compose down` (ajouter `-v` pour supprimer aussi la base de données).
 
-L'image Docker est publiée automatiquement sur GitHub Container Registry à chaque push sur `main` (workflow `deploy.yml`).
+À chaque push sur `main`, la CI GitHub Actions (`deploy.yml`) lance d'abord tous les tests, puis construit et publie l'image Docker sur GitHub Container Registry. Si un test échoue, l'image n'est pas publiée.
 
 ### En local (développement)
 
@@ -35,20 +35,26 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-En local, les pages s'affichent sur http://127.0.0.1:8000, mais la génération des partitions a besoin de Redis et du worker Celery : pour tester le dépôt d'un fichier jusqu'au PDF, il vaut mieux passer par Docker.
+En local, les pages s'affichent sur http://127.0.0.1:8000. Pour tester le dépôt d'un fichier jusqu'au PDF, il faut aussi :
+
+- un serveur Redis sur le port 6379 (par exemple `docker run -d -p 6379:6379 redis:7-alpine`) ;
+- LilyPond installé et accessible dans le PATH (`lilypond --version` doit répondre) ;
+- le worker Celery, dans un second terminal : `celery -A partitionmusic worker -l info` (ajouter `-P solo` sous Windows).
+
+Sinon, le plus simple est de passer par Docker, qui fournit tout.
 
 Pour lancer les tests : `python manage.py test`
 
 ## Comptes par défaut
 
-- **Administrateur** : `admin` / `admin` (valeurs de `.env.example`). Il est créé automatiquement au premier démarrage de Docker. L'interface d'administration est sur http://localhost:8080/admin/.
+- **Administrateur** : `admin` / `projetinfo1A` (valeurs de `.env.example`). Il est créé automatiquement au premier démarrage de Docker. L'interface d'administration est sur http://localhost:8080/admin/.
 - **Utilisateurs** : chacun crée son compte sur la page http://localhost:8080/inscription/.
 
 ## Utilisation
 
 1. Créer un compte ou se connecter.
 2. Sur l'accueil, déposer un fichier WAV et choisir la tonalité.
-3. La page de la partition affiche le statut (En attente, En cours, Terminé ou Erreur), qui se met à jour tout seul.
+3. La page de la partition affiche le statut (En attente, En cours, Terminé ou Erreur) et une barre de progression, qui se mettent à jour toutes seules.
 4. Une fois terminé, cliquer sur « Télécharger la partition (PDF) ».
 5. Toutes les partitions demandées sont dans l'onglet « Historique ».
 
@@ -68,14 +74,12 @@ Un fichier d'exemple est disponible : `partie_technique/audio/au_clair_de_la_lun
 - [x] Docker complet (PostgreSQL, Redis, worker Celery, Caddy, healthcheck, port 8080)
 - [x] Pages d'erreur 404 et 500 personnalisées
 - [x] Compte admin automatique en Docker (identifiants configurés dans `.env`)
-- [ ] Affichage de la progression en pourcentage pendant l'analyse
+- [x] Affichage de la progression en pourcentage pendant l'analyse
+- [x] Tests automatisés (dépôt d'un WAV, refus des autres formats, protection IDOR, téléchargement réservé aux partitions terminées)
+- [x] CI : les tests sont lancés avant la publication de l'image Docker
 - [ ] Meilleure détection du rythme
-
-## Modèle de données
-
-Graphe des modèles généré avec `graph_models` (django-extensions) :
-
-![Modèle de données](docs/models.png)
+- [ ] Vérification du contenu réel du fichier audio (en-tête RIFF/WAVE) et limite de durée
+- [ ] Notification en temps réel par WebSocket
 
 ## Documentation
 
