@@ -1,0 +1,7 @@
+<div id="notifications" hx-swap-oob="beforeend">
+    {% if job.statut == "termine" %}
+        <p>Votre partition est prête. <a href="{% url 'detail_job' job.id %}">Voir la partition</a></p>
+    {% else %}
+        <p>La génération a échoué. <a href="{% url 'detail_job' job.id %}">Voir le détail</a></p>
+    {% endif %}
+</div>

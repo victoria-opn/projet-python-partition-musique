@@ -9,3 +9,5 @@ scipy==1.18.1
 celery==5.7.0
 channels_redis==4.3.0
 redis==8.1.0
+channels==4.3.2
+daphne==4.2.3
