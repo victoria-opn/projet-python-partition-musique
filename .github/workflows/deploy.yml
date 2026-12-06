@@ -1,4 +1,4 @@
-name: CI/CD - Build & Push Docker image
+name: CI/CD - Tests, Build & Push Docker image
 
 on:
   push:
@@ -14,7 +14,29 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Lancer les tests
+        run: python manage.py test
+        env:
+          DJANGO_SECRET_KEY: cle-uniquement-pour-les-tests
+
   build-and-push:
+    needs: tests
     runs-on: ubuntu-latest
 
     steps:
