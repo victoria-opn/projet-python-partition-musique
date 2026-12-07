@@ -6,14 +6,16 @@ seuil_amplitude_globale = 0.1  # Seuil global pour éliminer les notes faibles �
 duree_mesure_max = 3 # en secondes
 duree_mesure_min = 0.8 # en secondes 
 coeff_collage = 7 # coeff collage des notes pour qu'elles durent plus longtemps
-temps_par_mesure = 4
+#temps_par_mesure = 4 # binaire
+temps_par_mesure = 6  #ternaire
 cle = "treble"    # cle de sol
-ref_rythme = 4   # noire et 8 pour la croche
+#ref_rythme = 4   # noire et 8 pour la croche , binaire
+ref_rythme = 8 #ternaire
 
 
 # Fichiers
-nom_fichier_audio = "audio/mon_beau_sapin_corrige.wav"
-nom_fichier = "mon_beau_sapin.ly"
+nom_fichier_audio = "audio/beau_danube_bleu_violon.wav"
+nom_fichier = "beau_danube_bleu_violon.ly"
 
 # Notes et fréquences
 notes_lilypond = ["c", "cis", "d", "dis", "e", "f", "fis", "g", "gis", "a", "ais", "b"]

@@ -182,24 +182,48 @@ def regrouper_accord(info_note_mesures):
     return resultat
 
     
-def convertir_duree_en_valeur_rythmique(duree, duree_mesure):
-    """Arrondi les durées"""
+# def convertir_duree_en_valeur_rythmique(duree, duree_mesure):
+#     """Arrondi les durées"""
     
+#     if duree_mesure <= 0:
+#         raise ValueError("La durée d'une mesure doit être positive.")
+
+#     rapport = duree / duree_mesure
+#     valeurs = {
+#         "1": 1.0,
+#         "2": 0.5,
+#         "4": 0.25,
+#         "8": 0.125,
+#         "16": 0.0625,
+#     }
+
+#     return min(valeurs, key=lambda valeur: abs(rapport - valeurs[valeur]))
+    
+    
+
+def convertir_duree_en_valeur_rythmique(duree, duree_mesure, temps_par_mesure, ref_rythme):
     if duree_mesure <= 0:
         raise ValueError("La durée d'une mesure doit être positive.")
 
-    rapport = duree / duree_mesure
+    # Exprime la durée en fractions de ronde.
+    fraction_de_ronde = (duree / duree_mesure) * (temps_par_mesure / ref_rythme)
+
     valeurs = {
-        "1": 1.0,
-        "2": 0.5,
-        "4": 0.25,
-        "8": 0.125,
-        "16": 0.0625,
+        "1": 1,
+        "2.": 3 / 4,    # Blanche pointée
+        "2": 1 / 2,
+        "4.": 3 / 8,    # Noire pointée
+        "4": 1 / 4,
+        "8.": 3 / 16,   # Croche pointée
+        "8": 1 / 8,
+        "16": 1 / 16,
     }
 
-    return min(valeurs, key=lambda valeur: abs(rapport - valeurs[valeur]))
-    
-    
+    return min(
+        valeurs,
+        key=lambda figure: abs(fraction_de_ronde - valeurs[figure]),
+    )
+
 def lilypond_accord(accord, duree_ly):
     if len(accord[0]) == 1: # cas d'une note simple
         octave, nom = accord[0][0][0]
@@ -309,7 +333,7 @@ def generer_lilypond(notes_mesures_accords, duree_mesure, cle, tonalite, temps_p
             if temps_courant > 0:
                 # Silence avant la première note si la première mesure commence en retard
                 duree_silence = temps_courant
-                valeur_silence = convertir_duree_en_valeur_rythmique(duree_silence, duree_mesure)
+                valeur_silence = convertir_duree_en_valeur_rythmique(duree_silence, duree_mesure, temps_par_mesure, ref_rythme)
                 mesure_ligne.append(f"r{valeur_silence}")
 
         for accord in mesure:
@@ -319,11 +343,11 @@ def generer_lilypond(notes_mesures_accords, duree_mesure, cle, tonalite, temps_p
             # Ajouter silence si trou entre temps_courant et début de l'accord
             if debut > temps_courant:
                 duree_silence = debut - temps_courant
-                valeur_silence = convertir_duree_en_valeur_rythmique(duree_silence, duree_mesure)
+                valeur_silence = convertir_duree_en_valeur_rythmique(duree_silence, duree_mesure, temps_par_mesure, ref_rythme)
                 mesure_ligne.append(f"r{valeur_silence}")
 
             duree = fin - debut
-            valeur = convertir_duree_en_valeur_rythmique(duree, duree_mesure)
+            valeur = convertir_duree_en_valeur_rythmique(duree, duree_mesure, temps_par_mesure, ref_rythme)
             code_lilypond = lilypond_accord(accord, valeur)
             mesure_ligne.append(code_lilypond)
 
