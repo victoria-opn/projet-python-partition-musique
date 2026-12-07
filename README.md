@@ -77,7 +77,9 @@ Un fichier d'exemple est disponible : `partie_technique/audio/au_clair_de_la_lun
 - [x] Affichage de la progression en pourcentage pendant l'analyse
 - [x] Tests automatisés (dépôt d'un WAV, refus des autres formats, protection IDOR, téléchargement réservé aux partitions terminées)
 - [x] CI : les tests sont lancés avant la publication de l'image Docker
-- [ ] Meilleure détection du rythme
+- [x] Mettre en place le drag and drop
+- [x] Pouvoir écouter l'audio avant le lancement du téléchargement
+- [x] Meilleure détection du rythme
 - [ ] Vérification du contenu réel du fichier audio (en-tête RIFF/WAVE) et limite de durée
 - [ ] Notification en temps réel par WebSocket
 
