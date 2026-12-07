@@ -3,11 +3,11 @@
 **Projet Python**
 
 
-### Victoria OPPENEAU : 
+## Victoria OPPENEAU : 
 
-## 3e séance
+### 3e séance
 
-### Ligne directrice
+#### Ligne directrice
 
 - Récupérer les notes avec la FFT. Associer aux fréquences le nom des notes avec la relation fréquence-note. Ne pas utiliser MIDI, tout faire manuellement
 - Recomposer la partition avec LilyPond.
@@ -18,52 +18,52 @@ Le backend m’envoie le chemin du fichier et doit simplement appeler ma fonctio
 
 Je dois renvoyer le chemin du PDF à Elyes (backend).
 
-### Objectifs
+#### Objectifs
 
 - Revoir l’architecture.
 - Définir toutes les pages, les fonctionnalités et la base de données.
 - Se renseigner sur LilyPond.
 
-### Ce qui a été fait
+#### Ce qui a été fait
 
 - Mise à jour de la répartition des tâches (pour que tout le monde touche à tout).
 - Architecture mise à jour sur Git.
 
-## 27/09
+### 27/09
 
 - Installation de LilyPond et compréhension du langage.
 - Recherche d’une meilleure détection des notes et des rythmes. Les rythmes ne sont pas encore correctement détectés ; la détection des notes s’améliore, mais l’octave reste incorrecte.
 
-## 28/09
+### 28/09
 
 - Poursuite du travail sur les rythmes (hyp : temps fort = début de mesure).
 - Le problème d’octave des notes persiste.
 - Besoin d’utiliser Celery, car la partie FFT prend du temps, donc faut la faire s'executer ailleurs.
 
 
-## 08/10
+### 08/10
 
 Retour en arrière pour enlever quelques modif faites par l'IA car sinon on a 0.
 Pas eu le temps de push car travaillé en local, pas dans le repo 
 Mais on obtient une partition
 
-## 15/10
+### 15/10
 
 Mise à jour du dépôt avec les modifications de la semaine précédente. Sur la partition obtenue, l’armure est correcte et la mélodie est reconnaissable. Les rythmes et le découpage en mesures restent incorrects.
 
-## 04/11
+### 04/11
 
 Certaines notes sont perdues pendant l’analyse audio. J’ai commencé à examiner si la résolution temporelle de l’analyse pouvait expliquer ces omissions et à chercher des pistes pour mieux détecter les rythmes.
 
 
-## 05/11
+### 05/11
 
 Voir avec Elyes comment relier au backend ma fonction générer_partition, et comment recevoir le chemin audio et la tonalité. (websocket)
 
 De mon côté, le backend appel main_recup_notes(chemin_audio, tonalite) et recoit le chemin du PDF à renvoyer. 
 
 
-## 25/11
+### 25/11
 
 Modifier le main pour tenir au courant l'utilisateur de l'avancement de la partition en fonction des blocs traités.
 Si on a traité 75 blocs sur 100, alors la parittion est à 75%
@@ -76,7 +76,7 @@ Envisager une fenêtre de Hamming pour améliorer lecture de note (pas confondre
 Pour hamming, faire autocorrélation sur les échantillons du bloc, pas sur les débuts de notes pour estimer une période rythmique.
 
 
-## 06/12 : 
+### 06/12 : 
 Je conserve la fenêtre rectangulaire pour l’instant, car la plupart des notes détectées sont correctes. La priorité est de mieux distinguer les rythmes.
 
 J’ai testé plusieurs fichiers audio, avec et sans vibrato. Les partitions obtenues diffèrent selon les enregistrements, et certains rythmes restent incorrects.
@@ -85,7 +85,7 @@ J’ai testé plusieurs fichiers audio, avec et sans vibrato. Les partitions obt
 Retour error sur l'affichage, et POST 200 pour la réponse HTTP.
 Fonctionnement correct.
 
-## 07/12 :
+### 07/12 :
 Recherche de pistes pour améliorer la transcription des rythmes. J’ai repéré deux sources d’erreur possibles : l’estimation des débuts de mesure à partir des temps forts et la fusion de notes répétées dans coller_notes.
 J’ai modifié coller_notes pour mieux distinguer deux notes identiques rejouées à la suite. Des erreurs de rythme persistent.
 
@@ -102,7 +102,7 @@ J’ai modifié coller_notes pour mieux distinguer deux notes identiques rejoué
 
 ### Fin Victoria Oppeneau
 
-### Axel CLEMENT : 
+## Axel CLEMENT : 
 
 #### Début de la conteneurisation
 
