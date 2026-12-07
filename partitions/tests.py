@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
-
+from .forms import TAILLE_MAX_AUDIO
 from .models import Job
 
 
@@ -59,3 +59,15 @@ class JobTests(TestCase):
         response = self.client.get(reverse("telecharger_pdf", args=[job.id]))
 
         self.assertEqual(response.status_code, 404)
+    @patch("partitions.views.traiter_job")
+    def test_depot_trop_gros_refuse(self, faux_traiter_job):
+        contenu = b"0" * (TAILLE_MAX_AUDIO + 1)
+        fichier = SimpleUploadedFile("test.wav", contenu, content_type="audio/wav")
+
+        response = self.client.post(
+            reverse("nouveau_job"), {"audio": fichier, "tonalite": "g"}
+        )
+
+        self.assertEqual(Job.objects.count(), 0)
+        self.assertContains(response, "Le fichier dépasse la taille maximale de 20 Mo.")
+        faux_traiter_job.delay.assert_not_called()
