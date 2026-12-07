@@ -388,3 +388,18 @@ button:hover,
     gap: 0.8rem;
   }
 }
+
+
+  .zone-depot-audio {
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+  border: 2px dashed #476b5a;
+  border-radius: 0.5rem;
+  text-align: center;
+  }
+
+  .zone-depot-audio.survolee {
+    background-color: #e8f3ec;
+  }
+
+

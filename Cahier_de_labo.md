@@ -77,18 +77,28 @@ Pour hamming, faire autocorrélation sur les échantillons du bloc, pas sur les 
 
 
 ## 06/12 : 
-Je conserve la fenêtre rectangulaire pour l’instant, car la plupart des hauteurs détectées sont correctes. La priorité est de mieux distinguer les notes identiques rejouées dans coller_notes.
+Je conserve la fenêtre rectangulaire pour l’instant, car la plupart des notes détectées sont correctes. La priorité est de mieux distinguer les rythmes.
 
-Relecture du code et lancement de l’application. J’ai testé plusieurs fichiers audio, avec et sans vibrato. Les partitions obtenues diffèrent selon les enregistrements, et certains rythmes restent incorrects.
+J’ai testé plusieurs fichiers audio, avec et sans vibrato. Les partitions obtenues diffèrent selon les enregistrements, et certains rythmes restent incorrects.
 
-Rédaction de la présentation
+**Fait** : Tester des mots de passe trop court / trop courant / connexion avec un mauvais mot de passe.
+Retour error sur l'affichage, et POST 200 pour la réponse HTTP.
+Fonctionnement correct.
 
 ## 07/12 :
 Recherche de pistes pour améliorer la transcription des rythmes. J’ai repéré deux sources d’erreur possibles : l’estimation des débuts de mesure à partir des temps forts et la fusion de notes répétées dans coller_notes.
+J’ai modifié coller_notes pour mieux distinguer deux notes identiques rejouées à la suite. Des erreurs de rythme persistent.
 
-J’ai modifié coller_notes pour mieux distinguer deux notes identiques rejouées à la suite. La modification permet de séparer certaines répétitions. Des erreurs de rythme persistent, notamment lorsque les débuts de mesure sont mal estimés.
+**Fait** : Ajout d'un lecteur audio après le dépot de la partition
+**Problème rencontré** : Erreur 500 de django
+**Solution** : Redémarrage de Redis et Celery, puis relancer la génération. Le lecteur fonctionne correctement avec Lecture/pause.
 
-Fin de la présentation
+**Fait** : Modif du nom de fichier dans l'historique : passage de "Tonalité -- Terminé" à "nom_fichier -- Terminé" pour mieux suivre ses partitions.
+
+**Fait** : Mise en place du drag and drop en gardant le parcourt de fichier aussi. Modif du CSS en fonction.
+**Points d'attention** : Activer la lecture en même temps que le dépot du fichier
+**Problème** : Le drag and drop fonctionnait mais le pdf ne chargeait pas.
+**Solution** : J'avais oublié de relancer celery
 
 ### Fin Victoria Oppeneau
 

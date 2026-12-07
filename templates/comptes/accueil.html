@@ -18,6 +18,13 @@
     <p>Choisissez un fichier WAV et une tonalité, puis lancez la génération.</p>
     <form method="post" action="{% url 'nouveau_job' %}" enctype="multipart/form-data">
       {% csrf_token %}
+      
+      <div id="zone-depot-audio" class="zone-depot-audio">
+        Glissez votre fichier WAV ici ou utilisez « Choisir le fichier » ci-dessous.
+      </div>
+      <p id="message-depot-audio" role="status" hidden></p>
+
+      
       {{ form.as_p }}
       <audio id="apercu-audio" controls preload="metadata" 
        aria-label="Écouter le fichier audio sélectionné" hidden></audio>
@@ -56,6 +63,46 @@
 
     lecteur.load();
   });
+
+
+
+  // zone drag and drop 
+  const zoneDepot = document.getElementById("zone-depot-audio");
+  const messageDepot = document.getElementById("message-depot-audio");
+
+  zoneDepot.addEventListener("dragover", (event) => {
+    event.preventDefault(); //autorise le dépot
+    zoneDepot.classList.add("survolee");
+  });
+
+  // retire le surlignage quand on est en dehors de la zone de dépot
+  zoneDepot.addEventListener("dragleave", () => {
+    zoneDepot.classList.remove("survolee");
+  });
+
+  // récup le fichier 
+  zoneDepot.addEventListener("drop", (event) => {
+    event.preventDefault();
+    zoneDepot.classList.remove("survolee");
+
+    const fichiers = event.dataTransfer.files;
+
+    //vérif qu'il n'y a bien qu'un seul fichier et que c'est un .wav, sinon erreur
+    if (fichiers.length !== 1 || !fichiers[0].name.toLowerCase().endsWith(".wav")) {
+      messageDepot.textContent = "Déposez un seul fichier au format WAV.";
+      messageDepot.hidden = false;
+      return;
+    }
+
+    champAudio.files = fichiers; //place le fichier dans le champs
+    champAudio.dispatchEvent(new Event("change")); // relie le fichier à la préecoute
+  });
+
+  champAudio.addEventListener("change", () => {
+    messageDepot.hidden = true;
+});
+
+
 </script>
 
 {% endblock %}
