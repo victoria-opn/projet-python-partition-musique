@@ -11,7 +11,7 @@
         {% for job in jobs %}
           <li>
             <a href="{% url 'detail_job' job.id %}">
-              <strong>{{ job.get_tonalite_display }} — {{ job.get_statut_display }}</strong>
+              <strong>{{ job.nom_partition }} — {{ job.get_statut_display }}</strong>
               <span>Créée le {{ job.date_creation|date:"d/m/Y à H:i" }}</span>
             </a>
           </li>

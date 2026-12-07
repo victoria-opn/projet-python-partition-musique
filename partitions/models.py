@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 import uuid
+from pathlib import PurePosixPath
 # Create your models here.
 class Statut(models.TextChoices):
     ATTENTE = "attente", "En attente"
@@ -62,6 +63,10 @@ class Job(models.Model):
     )
     date_creation = models.DateTimeField(auto_now_add=True)
 
+    @property
+    def nom_partition(self):
+        return PurePosixPath(self.audio.name or "").stem or "Partition"
+    
     class Meta:
         ordering = ["-date_creation"]
 

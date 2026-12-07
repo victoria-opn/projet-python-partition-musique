@@ -19,7 +19,43 @@
     <form method="post" action="{% url 'nouveau_job' %}" enctype="multipart/form-data">
       {% csrf_token %}
       {{ form.as_p }}
+      <audio id="apercu-audio" controls preload="metadata" 
+       aria-label="Écouter le fichier audio sélectionné" hidden></audio>
       <button type="submit">Générer la partition</button>
     </form>
   </section>
+
+
+  
+  <script>
+  // ajout pour ecouter le fichier avant telechargement
+  // pour etre sur qu'on a déposé le bon
+  const lecteur = document.getElementById("apercu-audio");
+  const champAudio = lecteur.closest("form").querySelector('input[name="audio"]');
+  let urlAudio = null;
+
+  champAudio.closest("p").after(lecteur);
+
+  champAudio.addEventListener("change", () => {
+    const fichier = champAudio.files[0]; // récup fichier
+
+    lecteur.pause();
+    lecteur.removeAttribute("src");
+
+    if (urlAudio) {
+      URL.revokeObjectURL(urlAudio);
+      urlAudio = null;
+    }
+
+    lecteur.hidden = !fichier;
+
+    if (fichier) {
+      urlAudio = URL.createObjectURL(fichier);
+      lecteur.src = urlAudio;
+    }
+
+    lecteur.load();
+  });
+</script>
+
 {% endblock %}
