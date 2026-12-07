@@ -106,7 +106,7 @@ def TrouverAlterations(info_notes_brutes):
                 if occur_note > occur_sup:
                     alteration.append(note)
                 else:
-                    break  # dès qu’une condition échoue, on s’arrête
+                    break  
             
     return alteration
 
@@ -125,10 +125,10 @@ def determiner_tonalite(alterations):
             return tonalites_majeures_bemol[len(alterations)]
 
 
-#### Fonctionne pas je pense
+#### Fonctionne pas bien je pense ; lié à temps_forts
 
 def decouper_en_mesures(notes, temps_forts):
-    # Récupère les débuts des mesures depuis les temps forts
+    # Récupère les notes des débuts de mesure depuis temps forts
     debuts_mesures = sorted([note[1] for note in temps_forts]) 
 
     # Ajoute une mesure initiale si des notes commencent avant le premier temps fort
@@ -304,7 +304,7 @@ def generer_lilypond(notes_mesures_accords, duree_mesure, cle, tonalite, temps_p
 
         temps_courant = mesure[0][1]
 
-        # Cas spécial : première mesure
+        # Cas première mesure
         if idx == 0:
             if temps_courant > 0:
                 # Silence avant la première note si la première mesure commence en retard
@@ -339,7 +339,7 @@ def generer_lilypond(notes_mesures_accords, duree_mesure, cle, tonalite, temps_p
 
 
 
-
+## génération + écriture du lolypond
 
 
 def ecrire_lilypond(code_lilypond):

@@ -12,8 +12,8 @@ ref_rythme = 4   # noire et 8 pour la croche
 
 
 # Fichiers
-nom_fichier_audio = "audio/au_clair_de_la_lune_violon-2.wav"
-nom_fichier = "au_clair_de_la_lune.ly"
+nom_fichier_audio = "audio/mon_beau_sapin_corrige.wav"
+nom_fichier = "mon_beau_sapin.ly"
 
 # Notes et fréquences
 notes_lilypond = ["c", "cis", "d", "dis", "e", "f", "fis", "g", "gis", "a", "ais", "b"]
