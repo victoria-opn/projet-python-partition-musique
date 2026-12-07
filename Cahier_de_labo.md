@@ -116,6 +116,50 @@ Nous avons produit la version finale du cahier des charges avant l'échéance du
 
 Les tâches ont été mieux réparties entre les membres de l'équipe, et on a recalé le planning sur les vraies dates de rendu du projet. On a aussi défini un MVP, c'est-à-dire la version minimale qui doit absolument fonctionner pour le rendu, puis plusieurs paliers supplémentaires qu'on ajoutera si on a le temps.
 
+### 04/11 : Interface web de démonstration
+
+On a créé une page d'accueil accessible uniquement après connexion, avec un formulaire de dépôt qui accepte les fichiers MP3, WAV, OGG, M4A et FLAC. On a aussi ajouté un encart de bienvenue ainsi que les pages de connexion et de déconnexion.
+
+Pour l'instant, le dépôt mène à une page de résultat de démonstration : aucune transformation audio n'est encore faite. On a ajouté un historique personnel qui affiche le nom et la date de chaque dépôt, et chaque entrée ouvre son résultat. Chaque utilisateur ne peut voir que ses propres dépôts et ses propres PDF. Le téléchargement d'un PDF est possible, mais il s'agit d'un PDF d'exemple, clairement présenté comme tel et pas comme une vraie partition issue de la transcription.
+
+Dans le header, on a mis en place une navigation avec les boutons Accueil et Historique à gauche, et le nom de l'utilisateur avec le bouton de déconnexion à droite.
+
+### 05/11 : Ajout des pages d'erreur 404 et 500
+
+On a remplacé les pages d'erreur par défaut de Django par nos propres pages, pour qu'elles gardent le même style que le reste du site. On a créé deux templates, 404.html et 500.html, qui reprennent le gabarit commun avec la barre de navigation.
+
+La page 404 s'affiche quand on va sur une adresse qui n'existe pas. Elle indique que la page n'existe pas, avec un petit clin d'oeil à la musique (une mesure manquante, une partition égarée), et un bouton pour revenir à l'accueil. La page 500 s'affiche quand le serveur rencontre un problème et explique simplement à l'utilisateur qu'une erreur s'est produite.
+
+On a testé les deux pages en direct, et on a ajouté des tests dans comptes/tests.py qui vérifient que ce sont bien nos pages personnalisées qui s'affichent, avec le bon code d'erreur.
+
+### 27/11 : Finalisation de la conteneurisation et debug
+
+On a mis en place une première version complète de la conteneurisation avec Docker Compose. Le Dockerfile part de l'image officielle python:3.12-slim, installe les dépendances de requirements.txt, copie le projet dans l'image et lance le script entrypoint.sh. Au démarrage, ce script applique les migrations Django, collecte les fichiers statiques, crée le compte superutilisateur s'il n'existe pas encore, puis lance l'application avec Gunicorn.
+
+Le docker-compose.yml fait tourner trois services : PostgreSQL 17 pour la base de données, l'application Django et Caddy comme reverse proxy. La base utilise un volume Docker nommé pgdata pour garder les données quand le conteneur est recréé. Compose attend que PostgreSQL soit prêt avant de démarrer Django, puis attend que Django réponde à son healthcheck avant de démarrer Caddy. La route /health/ vérifie que l'application et la base de données répondent bien.
+
+Caddy reçoit les requêtes sur le port 8080 de la machine, sert lui-même les fichiers statiques et les médias, et transmet le reste à Django sur le réseau interne de Docker. Les mots de passe et la clé secrète sont dans un fichier .env local, ignoré par Git, qu'on crée à partir du modèle .env.example.
+
+La construction et le lancement des conteneurs ont fonctionné : PostgreSQL et Django étaient bien déclarés sains, Caddy tournait, et l'accueil comme la route /health/ répondaient correctement. L'image de l'application a ensuite été publiée sur GitHub Container Registry avec le tag latest, après authentification avec un token qui a le droit de publier des packages. Il restait encore à intégrer et tester le moteur de transcription audio et ses dépendances dans l'image.
+
+### 05/12 : Ajout d'un workflow GitHub Actions
+
+Pour l'instant, on a seulement le workflow deploy.yml, qui construit l'image Docker et la publie sur GHCR quand on pousse sur main. Mais rien ne vérifie le code avant. L'idée était d'ajouter un deuxième workflow, ci.yml, qui se lance à chaque push sur toutes les branches.
+
+Ce workflow installerait Python 3.12 et les dépendances du requirements.txt, puis lancerait python manage.py test pour vérifier que les tests passent, et black et isort pour vérifier que tout le monde respecte le même formatage. Comme ça, si quelqu'un pousse du code qui casse un test ou qui n'est pas bien formaté, on le voit tout de suite dans l'onglet Actions, au lieu de s'en rendre compte au moment de merger.
+
+Par manque de temps, cette partie ne sera probablement pas développée.
+
+### 05/12 : Mise en forme des pages de dépôt, de détail et du statut
+
+Les pages nouveau_job.html, detail_job.html et _statut.html n'avaient aucun style : juste du texte brut, avec un lien pour télécharger le PDF et le message d'erreur affiché tel quel. On les a reprises pour qu'elles soient cohérentes avec le reste du site.
+
+La page de dépôt est maintenant dans une carte, comme l'accueil. Dans le formulaire, les champs ont de vrais libellés (Fichier audio (WAV) et Tonalité), et le bouton de choix de fichier ainsi que le menu des tonalités ont été stylisés. Sur la page de détail, la tonalité et la date de création sont regroupées dans un encadré, avec des liens pour revenir à l'historique ou créer une nouvelle partition.
+
+Le statut a maintenant un badge dont la couleur change selon l'état : gris en attente, orange en cours, vert quand c'est terminé et rouge en cas d'erreur. Un petit message indique que la page se met à jour toute seule. Quand la partition est prête, le lien de téléchargement devient un vrai bouton, et en cas d'erreur le message s'affiche dans un encadré rouge.
+
+Tout le CSS a été ajouté dans static/css/style.css. On a aussi ajouté quelques tests dans partitions/tests.py pour vérifier que le bouton de téléchargement, le message d'erreur et le rafraîchissement automatique s'affichent bien.
+
 
 
 ## Elyes KRIMI
