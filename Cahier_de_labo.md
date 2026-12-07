@@ -2,6 +2,9 @@
 
 **Projet Python**
 
+
+### Victoria OPPENEAU : 
+
 ## 3e séance
 
 ### Ligne directrice
@@ -33,7 +36,7 @@ Je dois renvoyer le chemin du PDF à Elyes (backend).
 
 ## 28/09
 
-- Poursuite du travail sur les rythmes (ajout du tempo pour aider à la reconstitution).
+- Poursuite du travail sur les rythmes (hyp : temps fort = début de mesure).
 - Le problème d’octave des notes persiste.
 - Besoin d’utiliser Celery, car la partie FFT prend du temps, donc faut la faire s'executer ailleurs.
 
@@ -41,16 +44,53 @@ Je dois renvoyer le chemin du PDF à Elyes (backend).
 ## 08/10
 
 Retour en arrière pour enlever quelques modif faites par l'IA car sinon on a 0.
-Pas eu le temps de push car travaillé en local, pas dans le repo
+Pas eu le temps de push car travaillé en local, pas dans le repo 
 Mais on obtient une partition
 
 ## 15/10
 
-Mettre ce que j'ai fait la semaine dernière dans le git
-Maj les modif sur le git
-Partition pas conforme
-Armure ok
-On retrouve à peu près la mélodie mais rythmes et mesure pas correctes
+Mise à jour du dépôt avec les modifications de la semaine précédente. Sur la partition obtenue, l’armure est correcte et la mélodie est reconnaissable. Les rythmes et le découpage en mesures restent incorrects.
+
+## 04/11
+
+Certaines notes sont perdues pendant l’analyse audio. J’ai commencé à examiner si la résolution temporelle de l’analyse pouvait expliquer ces omissions et à chercher des pistes pour mieux détecter les rythmes.
+
+
+## 05/11
+
+Voir avec Elyes comment relier au backend ma fonction générer_partition, et comment recevoir le chemin audio et la tonalité. (websocket)
+
+De mon côté, le backend appel main_recup_notes(chemin_audio, tonalite) et recoit le chemin du PDF à renvoyer. 
+
+
+## 25/11
+
+Modifier le main pour tenir au courant l'utilisateur de l'avancement de la partition en fonction des blocs traités.
+Si on a traité 75 blocs sur 100, alors la parittion est à 75%
+Attention, c'est juste l'analyse audio. Après il faut reécrire  avec lilypond
+--> Juste rajouter un boucle + websocket
+
+Envisager une fenêtre de Hamming pour améliorer lecture de note (pas confondre fondamentale et harmonique)
+--> ne plus utiliser fenêtre rectangulaire
+
+Pour hamming, faire autocorrélation sur les échantillons du bloc, pas sur les débuts de notes pour estimer une période rythmique.
+
+
+## 06/12 : 
+Je conserve la fenêtre rectangulaire pour l’instant, car la plupart des hauteurs détectées sont correctes. La priorité est de mieux distinguer les notes identiques rejouées dans coller_notes.
+
+Relecture du code et lancement de l’application. J’ai testé plusieurs fichiers audio, avec et sans vibrato. Les partitions obtenues diffèrent selon les enregistrements, et certains rythmes restent incorrects.
+
+Rédaction de la présentation
+
+## 07/12 :
+Recherche de pistes pour améliorer la transcription des rythmes. J’ai repéré deux sources d’erreur possibles : l’estimation des débuts de mesure à partir des temps forts et la fusion de notes répétées dans coller_notes.
+
+J’ai modifié coller_notes pour mieux distinguer deux notes identiques rejouées à la suite. La modification permet de séparer certaines répétitions. Des erreurs de rythme persistent, notamment lorsque les débuts de mesure sont mal estimés.
+
+Fin de la présentation
+
+### Fin Victoria Oppeneau
 
 ### Axel CLEMENT : 
 
@@ -66,17 +106,8 @@ Nous avons produit la version finale du cahier des charges avant l'échéance du
 
 Les tâches ont été mieux réparties entre les membres de l'équipe, et on a recalé le planning sur les vraies dates de rendu du projet. On a aussi défini un MVP, c'est-à-dire la version minimale qui doit absolument fonctionner pour le rendu, puis plusieurs paliers supplémentaires qu'on ajoutera si on a le temps.
 
-## 04/11
-
-Fréquence d'echantillonnage pas assez petite, donc perte de notes
-J'essaye de comprendre comment améliorer la détection des rythmes
 
 
-## 05/10
-
-Voir avec Elyes comment relier au backend ma fonction générer_partition, et comment recevoir le chemin audio et la tonalité.
-
-De mon côté, le backend appel main_recup_notes(chemin_audio, tonalite) et recoit le chemin du PDF à renvoyer. 
 ### Elyes KRIMI
 
 #### 30/09 – 01/10
