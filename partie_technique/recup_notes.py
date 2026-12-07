@@ -94,10 +94,11 @@ def trouver_note(frequence):
         return (octave, notes_lilypond[11])
     else:
         return (octave + 1, notes_lilypond[0]) if note_suivante else (octave, notes_lilypond[11])
+    
 def convertir_frequences_en_notes_avec_amplitude(matrice_freqs):
-    """
-    Transforme une matrice de (frequence, amplitude) en ((octave, note), amplitude)
-    """
+    # utilise la relation freq note pour transformerune 
+    # matrice de (frequence, amplitude) en ((octave, note), amplitude)
+    
     resultat = []
     for ligne in matrice_freqs:
         ligne_notes = [((trouver_note(freq)), amp) for freq, amp in ligne if amp > 0.0]
@@ -120,45 +121,45 @@ def enlever_doublons(liste_notes):
     return resultat
 
 def coller_notes(liste_notes):
-    #transforme plusieurs blocs en 1 seul
+    # colle un bloc en une note -> erreurs de rythmes ici
     info_notes_brutes = []
     notes_en_cours = {}
+    seuil_reattaque = 1.8
 
     for i, accord in enumerate(liste_notes):
         temps_actuel = i * duree_decoupe
         notes_actuelles = set()
 
-        for (note, amplitude) in accord:
+        for note, amplitude in accord:
             notes_actuelles.add(note)
 
-            if note in notes_en_cours:
-                debut, amplitude_init = notes_en_cours[note]
-                # Si amplitude diminue ou reste stable, continuer la note
-                if amplitude <= coeff_collage * amplitude_init:
-                    continue  # On ne modifie rien
-                else:
-                    # Nouvelle attaque plus forte : on finit l’ancienne note
-                    info_notes_brutes.append((note, debut, temps_actuel, amplitude_init))
-                    notes_en_cours[note] = (temps_actuel, amplitude)
-            else:
-                notes_en_cours[note] = (temps_actuel, amplitude)
+            if note not in notes_en_cours:
+                notes_en_cours[note] = (temps_actuel, amplitude, amplitude)
+                continue
 
-        # Fin de notes absentes dans l'accord
-        notes_finies = set(notes_en_cours.keys()) - notes_actuelles
+            debut, amplitude_init, amplitude_precedente = notes_en_cours[note]
+
+            if amplitude > seuil_reattaque * amplitude_precedente:
+                info_notes_brutes.append((note, debut, temps_actuel, amplitude_init))
+                debut = temps_actuel
+                amplitude_init = amplitude
+
+            notes_en_cours[note] = (debut, amplitude_init, amplitude)
+
+        notes_finies = notes_en_cours.keys() - notes_actuelles
         for note in notes_finies:
-            debut, amp = notes_en_cours.pop(note)
-            info_notes_brutes.append((note, debut, temps_actuel, amp))
+            debut, amplitude_init, _ = notes_en_cours.pop(note)
+            info_notes_brutes.append((note, debut, temps_actuel, amplitude_init))
 
-    # Fin du morceau : ajouter notes restantes
     fin_total = len(liste_notes) * duree_decoupe
-    for note, (debut, amp) in notes_en_cours.items():
-        info_notes_brutes.append((note, debut, fin_total, amp))
+    for note, (debut, amplitude_init, _) in notes_en_cours.items():
+        info_notes_brutes.append((note, debut, fin_total, amplitude_init))
 
     return info_notes_brutes
 
-#### A revoir
+#### pas sure du bon fonctionneùent
 def temps_forts(info_notes_brutes):
-    #Hypothèse : chaque attaque est un début de mesure, repéré les répétition de ce schéma
+    #Hypothèse : chaque attaque est un début de mesure, repérer les répétition de ce schéma
     
     # On calcule la durée totale du morceau en prenant la plus grande valeur de fin de note
     temps_total = max(fin for _, _, fin, _ in info_notes_brutes)
@@ -197,7 +198,7 @@ def temps_forts(info_notes_brutes):
         temps_forts_list.append(t)
         t += periode_estimee
 
-    # On va maintenant associer à chaque temps fort estimé la note la plus proche dans les données
+    # Associer à chaque temps fort estimé la note la plus proche dans les données
     notes_temps_forts = []
     derniers_debuts = []
 

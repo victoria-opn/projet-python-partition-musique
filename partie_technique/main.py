@@ -83,7 +83,9 @@ def main_reconstitution_partition(info_notes_brutes, temps_forts, tonalite):
     tonalite_pour_lilypond = tonalite_input
     print(" Tonalité transposée :", tonalite_pour_lilypond)
     
-    notes_mesures, duree_mesure = decouper_en_mesures(notes_trans, temps_forts)  # La premiere mesure n'a pas forcement de temps fort
+    notes_mesures, duree_mesure = decouper_en_mesures(notes_trans, temps_forts)
+    notes_mesures, duree_mesure = decouper_en_mesures(notes_trans, temps_forts)
+    print(f"Durée moyenne d’une mesure = {duree_mesure:.3f} s")
     notes_mesures_accords = regrouper_accord(notes_mesures)  # mesures contenant des accords (accord = (liste des notes, duree))
     
     #print(f"Mesures d'accords : \n{notes_mesures_accords}")
