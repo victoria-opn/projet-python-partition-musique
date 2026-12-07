@@ -100,8 +100,6 @@ J’ai modifié coller_notes pour mieux distinguer deux notes identiques rejoué
 **Problème** : Le drag and drop fonctionnait mais le pdf ne chargeait pas.
 **Solution** : J'avais oublié de relancer celery
 
-### Fin Victoria Oppeneau
-
 ## Axel CLEMENT : 
 
 ### 15/10 : Début de la conteneurisation
