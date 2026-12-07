@@ -104,13 +104,13 @@ J’ai modifié coller_notes pour mieux distinguer deux notes identiques rejoué
 
 ## Axel CLEMENT : 
 
-#### Début de la conteneurisation
+### 15/10 : Début de la conteneurisation
 
 Le but de la branche feature/conteneurisation était surtout de poser une base et de comprendre comment Docker fonctionne avant de l'utiliser vraiment sur le projet. Ce jour-là, on a regardé à quoi sert chaque fichier utilisé par Docker et comment ils s'articulent entre eux. On a ajouté le Dockerfile, le docker-compose.yml, le entrypoint.sh, le .dockerignore et le Caddyfile, mais ce sont des modèles volontairement incomplets : ils servent de point de départ et seront complétés au fur et à mesure qu'on ajoute des services au projet.
 
 Il reste plusieurs choses à faire. D'abord, utiliser une image plus légère (une version slim ou alpine de Python, voire un build en plusieurs étapes) pour que l'image ne soit pas trop lourde. Ensuite, publier l'image sur un registre comme GHCR pour que tout le monde puisse la récupérer et la lancer directement, sans avoir de problème de build selon sa machine. Enfin, côté sécurité, seul le reverse proxy Caddy doit être accessible depuis l'extérieur : le serveur Django et la base de données doivent rester sur le réseau interne de Docker.
 
-#### Mise à jour du cahier des charges
+### 15/10 : Mise à jour du cahier des charges
 
 Nous avons produit la version finale du cahier des charges avant l'échéance du dimanche 18 octobre 2026, en tenant compte de l'avancement du projet à ce moment-là.
 
@@ -118,41 +118,41 @@ Les tâches ont été mieux réparties entre les membres de l'équipe, et on a r
 
 
 
-### Elyes KRIMI
+## Elyes KRIMI
 
-#### 30/09 – 01/10
+### 30/09 – 01/10
 - **Fait** : initialisation du projet Django et de l'app `comptes`, gabarit `base.html`, style commun et guide d'équipe.
 
-#### 18/10
+### 18/10
 - **Fait** : partie backend du cahier des charges (stack Django, budget) et premier README.
 - **Problème** : un commit avait supprimé tout le dossier de configuration `partitionmusic/`, et `main` ne démarrait plus.
 - **Solution** : j'ai restauré les fichiers depuis un ancien commit avec git.
 
-#### 25 – 27/11
+### 25 – 27/11
 - **Fait** : création de l'app `partitions` et du modèle `Job` (identifiant UUID, statut, tonalité, PDF, progression), formulaire de dépôt qui n'accepte que les fichiers WAV, affichage dans l'admin.
 - **Problème** : en fusionnant ma branche avec celle d'Axel, j'ai mal résolu un conflit dans `settings.py` et perdu la configuration MEDIA et STATIC.
 - **Solution** : j'ai récupéré la version de `main` et rajouté seulement ma ligne `'partitions'`. J'ai appris à relire un conflit ligne par ligne au lieu de garder un seul côté.
 
-#### 29/11
+### 29/11
 - **Fait** : vues de dépôt et de détail d'un Job, appel du moteur de Victoria, gestion des erreurs du moteur, téléchargement du PDF, traitement en arrière-plan avec Celery et Redis, statut mis à jour toutes les 3 s avec HTMX, ajout de LilyPond, Redis et du worker dans Docker.
 - **Problème** : un WAV d'1 min 30 prenait environ 6 minutes, et la page restait bloquée pendant tout ce temps.
 - **Solution** : le moteur tourne maintenant dans un worker Celery, et la page répond tout de suite avec le statut « En attente ».
 - **Pièges rencontrés** : le worker ne recharge pas le code tout seul (il faut le relancer après chaque modification) ; sous Windows, il faut l'option `-P solo` ; un Redis d'un autre projet occupait déjà le port 6379, j'ai utilisé une autre base Redis (`/1`) pour ne pas mélanger les données.
 - **Point de vigilance** : j'ai vérifié que chaque vue ne renvoie que les Jobs de l'utilisateur connecté (`utilisateur=request.user`), pour éviter qu'on puisse voir le Job d'un autre en changeant l'adresse (faille IDOR).
 
-#### 04/12
+### 04/12
 - **Fait** : accueil et historique branchés sur les Jobs, page d'inscription, suppression du code de démonstration `DepotAudio` et de ses tests.
 - **Fait** : correction du bug d'octave signalé par M. Mounir dans `trouver_note` (`<` remplacé par `<=`) : les notes du dernier octave étaient placées un octave trop bas.
 - **Problème** : un guillemet en trop dans le formulaire de l'accueil pouvait empêcher l'envoi du fichier.
 - **Solution** : repéré en relisant le template, corrigé avant le commit.
 
-#### 05/12
+### 05/12
 - **Fait** : barre de progression pendant l'analyse, avec la fonction `signaler` proposée par M. Mounir. Le moteur l'appelle après chaque bloc, et le backend enregistre le pourcentage en base.
 - **Choix** : on n'écrit en base que quand le pourcentage change, et seulement la colonne `progression`, pour ne pas faire des centaines d'écritures inutiles.
 - **Problème** : les templates stylés d'Axel étaient à la racine de `templates/`, alors que mes vues les cherchaient dans `templates/partitions/`.
 - **Solution** : je les ai déplacés avec `git mv` et j'ai ajouté ma barre dans son `_statut.html`.
 
-#### 06/12
+### 06/12
 - **Fait** : tests automatisés de l'app `partitions` (dépôt d'un WAV, refus d'un MP3, accès refusé au Job d'un autre utilisateur, téléchargement impossible tant que le Job n'est pas terminé). Celery est remplacé par un faux objet pendant les tests.
 - **Fait** : la CI lance maintenant les tests avant de construire l'image Docker. Si un test échoue, l'image n'est pas publiée.
 - **Fait** : mise à jour du README, valeurs de démonstration dans `.env.example`, correction du nom de l'image Docker dans `docker-compose.yml`.
