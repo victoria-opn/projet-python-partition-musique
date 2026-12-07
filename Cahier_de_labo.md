@@ -159,6 +159,13 @@ Le statut a maintenant un badge dont la couleur change selon l'état : gris en a
 Tout le CSS a été ajouté dans static/css/style.css. On a aussi ajouté quelques tests dans partitions/tests.py pour vérifier que le bouton de téléchargement, le message d'erreur et le rafraîchissement automatique s'affichent bien.
 
 
+### 07/12 : Refonte du CSS du site
+
+J'ai refait le fichier static/css/style.css, testé en local avec Docker et intégré dans la branche feat/front2. Seul le CSS a changé, aucun template ni aucune vue.
+
+Les changements portent sur l'apparence générale : fond couleur papier et titres en police serif pour rappeler une partition, une note devant le nom du site, et un encart d'accueil vert foncé avec des lignes de portée et une clé de sol en filigrane. La barre de navigation est plus sobre, avec « Inscription » affiché comme un bouton quand on n'est pas connecté.
+
+Côté pages, la zone de glisser-déposer de Victoria est plus visible et change de couleur au survol, le lecteur audio prend toute la largeur, l'historique affiche chaque partition sur une ligne séparée, et la barre de progression d'Elyes est arrondie et orange. Les notifications WebSocket s'affichent maintenant dans une petite bulle en bas à droite de l'écran. J'ai aussi vérifié l'affichage sur mobile.
 
 ## Elyes KRIMI
 
