@@ -69,5 +69,5 @@ class JobTests(TestCase):
         )
 
         self.assertEqual(Job.objects.count(), 0)
-        self.assertContains(response, "Le fichier dépasse la taille maximale de 20 Mo.")
+        self.assertContains(response, "Le fichier dépasse la taille maximale de 50 Mo.")
         faux_traiter_job.delay.assert_not_called()
