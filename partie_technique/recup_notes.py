@@ -1,29 +1,30 @@
 import numpy as np
 import scipy.io.wavfile as wav
-
-#bloc = tableau d'échantillon que je prends pour effectuer une ftt
-
+from parametres import duree_decoupe  # fenêtre d'échantillonnage
 from parametres import (
-    duree_decoupe, #fenêtre d'échantillonnage
-    nombre_max_notes,
-    seuil_amplitude_globale,
+    coeff_collage,
     duree_mesure_max,
     duree_mesure_min,
-    coeff_collage,
+    frequences_notes,
+    nombre_max_notes,
     notes_lilypond,
-    frequences_notes
+    seuil_amplitude_globale,
 )
+
+# bloc = tableau d'échantillon que je prends pour effectuer une ftt
 
 
 def lire_audio(fichier):
-    #récup freq d'échantillonnage du wav + valeurs du signal
+    # récup freq d'échantillonnage du wav + valeurs du signal
     return wav.read(fichier)
 
+
 def decouper_signal(signal, frequence):
-    #Calcul la taille d'un bloc 
+    # Calcul la taille d'un bloc
     taille_bloc = int(frequence * duree_decoupe)
     longueur_valide = len(signal) - (len(signal) % taille_bloc)
     return signal[:longueur_valide].reshape(-1, taille_bloc)
+
 
 def extraire_frequences(signal, frequence):
     # Transformée de Fourier
@@ -49,8 +50,9 @@ def extraire_frequences(signal, frequence):
     # Retourner les notes les plus fortes (jusqu'à la limite définie)
     return couples_uniques[:nombre_max_notes]
 
+
 def filtrer_amplitudes_globales(matrice_freqs):
-    #Compare chaque pic retenu (fort) au pic le plus fort du morceau
+    # Compare chaque pic retenu (fort) au pic le plus fort du morceau
     # Extraire toutes les amplitudes du morceau
     toutes_amplitudes = [amp for ligne in matrice_freqs for _, amp in ligne]
     if not toutes_amplitudes:
@@ -70,12 +72,14 @@ def filtrer_amplitudes_globales(matrice_freqs):
 
 
 def trouver_note(frequence):
-    #cherche freq la plus proche, renvoie nom et octave lilypond (4, "a")
+    # cherche freq la plus proche, renvoie nom et octave lilypond (4, "a")
     if frequence < 20 or frequence > 20000:
         return (-1, "rien")
 
     octave = 0
-    while octave <= len(frequences_notes) - 1 and frequences_notes[octave][0] < frequence:
+    while (
+        octave <= len(frequences_notes) - 1 and frequences_notes[octave][0] < frequence
+    ):
         octave += 1
     octave -= 1
 
@@ -89,24 +93,32 @@ def trouver_note(frequence):
             return (octave, notes_lilypond[index])
 
     note_fin = frequences_notes[octave][11]
-    note_suivante = frequences_notes[octave + 1][0] if octave + 1 < len(frequences_notes) else None
+    note_suivante = (
+        frequences_notes[octave + 1][0] if octave + 1 < len(frequences_notes) else None
+    )
     if note_suivante and (frequence - note_fin) < (note_suivante - frequence):
         return (octave, notes_lilypond[11])
     else:
-        return (octave + 1, notes_lilypond[0]) if note_suivante else (octave, notes_lilypond[11])
-    
+        return (
+            (octave + 1, notes_lilypond[0])
+            if note_suivante
+            else (octave, notes_lilypond[11])
+        )
+
+
 def convertir_frequences_en_notes_avec_amplitude(matrice_freqs):
-    # utilise la relation freq note pour transformerune 
+    # utilise la relation freq note pour transformerune
     # matrice de (frequence, amplitude) en ((octave, note), amplitude)
-    
+
     resultat = []
     for ligne in matrice_freqs:
         ligne_notes = [((trouver_note(freq)), amp) for freq, amp in ligne if amp > 0.0]
         resultat.append(ligne_notes)
     return resultat
 
+
 def enlever_doublons(liste_notes):
-    #enlève les doublons à l'intérieur d'un même bloc
+    # enlève les doublons à l'intérieur d'un même bloc
     resultat = []
     for accord in liste_notes:
         notes_presentes = []
@@ -119,6 +131,7 @@ def enlever_doublons(liste_notes):
                 print("doublon detecte")
         resultat.append(unique)
     return resultat
+
 
 def coller_notes(liste_notes):
     # colle un bloc en une note -> erreurs de rythmes ici
@@ -157,10 +170,11 @@ def coller_notes(liste_notes):
 
     return info_notes_brutes
 
+
 #### pas sure du bon fonctionneùent
 def temps_forts(info_notes_brutes):
-    #Hypothèse : chaque attaque est un début de mesure, repérer les répétition de ce schéma
-    
+    # Hypothèse : chaque attaque est un début de mesure, repérer les répétition de ce schéma
+
     # On calcule la durée totale du morceau en prenant la plus grande valeur de fin de note
     temps_total = max(fin for _, _, fin, _ in info_notes_brutes)
 
@@ -174,13 +188,13 @@ def temps_forts(info_notes_brutes):
     for _, debut, _, amplitude in info_notes_brutes:
         index = int(debut / resolution)
         if 0 <= index < nb_points:
-            energie[index] += amplitude ** 2 # /!\  pas de POUSSIERE SOUS LE TAPIS
+            energie[index] += amplitude**2  # /!\  pas de POUSSIERE SOUS LE TAPIS
 
     # On applique une autocorrélation pour détecter la périodicité dans le signal d'énergie
-    autocorr = np.correlate(energie, energie, mode='full')
+    autocorr = np.correlate(energie, energie, mode="full")
 
     # On garde uniquement la deuxième moitié du signal d'autocorrélation car on a une symetrie de l'autocorrelation, donc on garde que le decalage positif
-    autocorr = autocorr[autocorr.size // 2:]
+    autocorr = autocorr[autocorr.size // 2 :]
 
     # On définit un décalage maximal pour la recherche du pic (lié à la durée max d'une mesure)
     max_lag = int(duree_mesure_max / resolution)

@@ -21,11 +21,15 @@ class PagesTests(TestCase):
         response = server_error(RequestFactory().get("/"))
 
         self.assertEqual(response.status_code, 500)
-        self.assertContains(response, "Le serveur a rencontré un problème", status_code=500)
+        self.assertContains(
+            response, "Le serveur a rencontré un problème", status_code=500
+        )
         self.assertContains(response, "500", status_code=500)
 
     def test_accueil_affiche_formulaire_de_depot(self):
-        utilisateur = User.objects.create_user(username="musicien", password="test-password-123")
+        utilisateur = User.objects.create_user(
+            username="musicien", password="test-password-123"
+        )
         self.client.force_login(utilisateur)
 
         response = self.client.get(reverse("accueil"))

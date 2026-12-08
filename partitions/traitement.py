@@ -11,7 +11,8 @@ from .models import Statut
 
 sys.path.append(str(settings.BASE_DIR / "partie_technique"))
 
-from main import main_recup_notes 
+from main import main_recup_notes
+
 
 def lancer_traitement(job):
     job.statut = Statut.EN_COURS

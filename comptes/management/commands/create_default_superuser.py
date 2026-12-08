@@ -19,9 +19,7 @@ class Command(BaseCommand):
         user = user_model.objects.filter(username=username).first()
         if user:
             if not user.is_superuser:
-                raise CommandError(
-                    f"User {username!r} exists but is not a superuser."
-                )
+                raise CommandError(f"User {username!r} exists but is not a superuser.")
             self.stdout.write(f"Superuser {username!r} already exists.")
             return
 

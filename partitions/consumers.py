@@ -15,7 +15,9 @@ class NotificationConsumer(WebsocketConsumer):
 
     def disconnect(self, code):
         if hasattr(self, "group"):
-            async_to_sync(self.channel_layer.group_discard)(self.group, self.channel_name)
+            async_to_sync(self.channel_layer.group_discard)(
+                self.group, self.channel_name
+            )
 
     def notify(self, event):
         self.send(text_data=event["html"])
