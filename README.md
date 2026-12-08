@@ -6,7 +6,7 @@ Le détail du projet (besoin, fonctionnalités, répartition des tâches, planni
 
 ## Lancer le projet
 
-Il faut avoir Docker Desktop installé et lancé.
+Il faut avoir Docker Desktop installé et lancé, et le port 8080 libre sur la machine.
 
 ```bash
 git clone https://github.com/victoria-opn/projet-python-partition-musique.git
@@ -53,10 +53,11 @@ Pour lancer les tests : `python manage.py test`
 ## Utilisation
 
 1. Créer un compte ou se connecter.
-2. Sur l'accueil, déposer un fichier WAV et choisir la tonalité.
+2. Sur l'accueil, déposer un fichier WAV (50 Mo maximum) et choisir la tonalité.
 3. La page de la partition affiche le statut (En attente, En cours, Terminé ou Erreur) et une barre de progression, qui se mettent à jour toutes seules.
-4. Une fois terminé, cliquer sur « Télécharger la partition (PDF) ».
-5. Toutes les partitions demandées sont dans l'onglet « Historique ».
+4. Quand la partition est prête, une notification s'affiche en haut de n'importe quelle page du site, avec un lien vers la partition.
+5. Cliquer sur « Télécharger la partition (PDF) ».
+6. Toutes les partitions demandées sont dans l'onglet « Historique ».
 
 Un fichier d'exemple est disponible : `partie_technique/audio/au_clair_de_la_lune_violon-2.wav`.
 
@@ -75,13 +76,14 @@ Un fichier d'exemple est disponible : `partie_technique/audio/au_clair_de_la_lun
 - [x] Pages d'erreur 404 et 500 personnalisées
 - [x] Compte admin automatique en Docker (identifiants configurés dans `.env`)
 - [x] Affichage de la progression en pourcentage pendant l'analyse
-- [x] Tests automatisés (dépôt d'un WAV, refus des autres formats, protection IDOR, téléchargement réservé aux partitions terminées)
+- [x] Limite de taille des fichiers audio (50 Mo)
+- [x] Notification en temps réel par WebSocket quand la partition est prête
+- [x] Tests automatisés (dépôt d'un WAV, refus des autres formats et des fichiers trop gros, protection IDOR, téléchargement réservé aux partitions terminées)
 - [x] CI : les tests sont lancés avant la publication de l'image Docker
 - [x] Mettre en place le drag and drop
 - [x] Pouvoir écouter l'audio avant le lancement du téléchargement
 - [x] Meilleure détection du rythme
 - [ ] Vérification du contenu réel du fichier audio (en-tête RIFF/WAVE) et limite de durée
-- [ ] Notification en temps réel par WebSocket
 
 ## Documentation
 
